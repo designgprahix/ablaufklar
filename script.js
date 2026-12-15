@@ -1,0 +1,172 @@
+// Ablaufklar · reveal on scroll and the "Was läuft nicht ab?" picker
+
+// Reveal once when an element enters the viewport. Never leaves content hidden.
+(() => {
+  const targets = document.querySelectorAll('[data-reveal]');
+  if (!targets.length) return;
+  if (!('IntersectionObserver' in window)) { targets.forEach((el) => el.classList.add('is-in')); return; }
+  // A shutter is clipped to nothing, so the observer would never see it: watch its parent instead.
+  const owners = new Map();
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      (owners.get(entry.target) || [entry.target]).forEach((el) => el.classList.add('is-in'));
+      io.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
+  targets.forEach((el) => {
+    const watch = el.classList.contains('shutter') ? el.parentElement : el;
+    if (watch !== el) owners.set(watch, [...(owners.get(watch) || []), el]);
+    io.observe(watch);
+  });
+  window.addEventListener('load', () => setTimeout(() => {
+    targets.forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('is-in'); });
+  }, 2500));
+})();
+
+// City from the link: ablaufklar.de/?stadt=Essen shows "Essen" instead of "Nordrhein-Westfalen".
+// Only cities listed in the "Einsatzgebiete" section are accepted, so nobody can put their own words on the page.
+const STADT = (() => {
+  const key = (t) => t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z]/g, '');
+  const links = [...document.querySelectorAll('.region-cities a')];
+  const map = new Map(links.map((a) => [key(a.textContent), a]));
+  const alias = { muelheim: 'muelheimanderruhr', muelheimruhr: 'muelheimanderruhr', wetter: 'wetterruhr', haltern: 'halternamsee', monheim: 'monheimamrhein', emmerich: 'emmerichamrhein', staugustin: 'sanktaugustin' };
+  const wert = new URLSearchParams(location.search).get('stadt');
+  if (!wert) return null;
+  const k = key(wert);
+  const link = map.get(k) || map.get(alias[k]);
+  if (!link) return null;
+  const stadt = link.textContent;
+
+  document.querySelectorAll('[data-ort]').forEach((el) => { el.textContent = el.dataset.ort.replace('{stadt}', stadt); });
+  document.title = `Rohrreinigung in ${stadt} · Ablaufklar · Festpreis, 24 Stunden`;
+  link.classList.add('is-here');
+  link.setAttribute('aria-current', 'page');
+  link.closest('.region')?.classList.add('is-here');
+  return stadt;
+})();
+
+// Service cards and footer links preselect the matching problem in the picker
+document.querySelectorAll('[data-pick]').forEach((a) => a.addEventListener('click', () => {
+  document.querySelector(`.diag-pick [data-key="${a.dataset.pick}"]`)?.click();
+}));
+
+// The picker: symptom → cause, work, fixed price, time, self-help
+(() => {
+  const DATA = {
+    waschbecken: {
+      name: 'Waschbecken', preis: '89 €', dauer: 'etwa 30 Minuten',
+      ursache: 'Haare, Seifenreste und Zahnpasta sitzen im Siphon direkt unter dem Becken.',
+      tun: 'Siphon abnehmen und reinigen, dahinter mit der Handspirale bis zur Fallleitung.',
+      selbst: 'Siphon über einem Eimer abschrauben und ausspülen. Bitte keine Chemie: Sie greift Dichtungen an.'
+    },
+    dusche: {
+      name: 'Dusche oder Wanne', preis: '89 €', dauer: '30 bis 45 Minuten',
+      ursache: 'Haare und Kalkseife verfilzen im Ablauf und im ersten Bogen der Leitung.',
+      tun: 'Ablauf öffnen, Haare ziehen, dann mit der Spirale bis zur Fallleitung durcharbeiten.',
+      selbst: 'Sieb abnehmen und Haare mit einem Haken herausziehen. Kochendes Wasser hilft nicht.'
+    },
+    wc: {
+      name: 'Toilette', preis: '99 €', dauer: '30 bis 45 Minuten',
+      ursache: 'Zu viel Papier auf einmal, Feuchttücher oder Hygieneartikel im Abflussbogen.',
+      tun: 'Erst Saugglocke, dann die WC-Spirale durch den Bogen bis in die Fallleitung.',
+      selbst: 'Nicht mehrmals spülen, sonst läuft es über. Mit dem Pümpel kräftig und gleichmäßig pumpen.'
+    },
+    kueche: {
+      name: 'Küchenspüle', preis: '129 €', dauer: '45 bis 60 Minuten',
+      ursache: 'Fett aus Pfannen erkaltet in der Leitung und bindet Essensreste und Kaffeesatz.',
+      tun: 'Hochdruckspülung der Küchenleitung bis zum Fallrohr, damit das Fett wirklich weg ist.',
+      selbst: 'Heißes Wasser löst Fett nur kurz. Bis wir da sind, nichts mehr in die Spüle gießen.'
+    },
+    keller: {
+      name: 'Keller und Bodenablauf', preis: '189 €', dauer: '60 bis 90 Minuten',
+      ursache: 'Schlamm und Ablagerungen im Bodenablauf, oft ein Rückstau aus der Grundleitung.',
+      tun: 'Hochdruckspülung von unten, danach eine kurze Kamerakontrolle der Leitung.',
+      selbst: 'Im Haus kein Wasser mehr laufen lassen, bis wir da sind. Wertsachen vom Boden nehmen.'
+    },
+    grund: {
+      name: 'Grundleitung', preis: '249 €', dauer: '1,5 bis 3 Stunden',
+      ursache: 'Wurzeln, versetzte Muffen oder jahrelange Ablagerungen in der Leitung unter dem Haus.',
+      tun: 'Fräse und Hochdruck, danach Kamerabefahrung mit Video und Protokoll für Sie.',
+      selbst: 'Wasser sparen, Toiletten möglichst nicht spülen. Die Kanalabdeckung bitte freilegen.'
+    }
+  };
+
+  const pick = document.querySelector('.diag-pick');
+  const out = document.querySelector('.diag-out');
+  if (!pick || !out) return;
+  const buttons = [...pick.querySelectorAll('button[data-key]')];
+  const f = (name) => out.querySelector(`[data-f="${name}"]`);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const mailHref = (d) => {
+    const subject = `Verstopfung: ${d.name}`;
+    const body = `Hallo Ablaufklar,\n\nbei uns läuft es nicht ab: ${d.name}.\nAdresse: ${STADT ? `\nOrt: ${STADT}` : ''}\nTelefon: \n`;
+    return `mailto:info@ablaufklar.de?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const fill = (d) => {
+    f('preis').textContent = d.preis.replace(' ', ' ');
+    f('ursache').textContent = d.ursache;
+    f('tun').textContent = d.tun;
+    f('dauer').textContent = d.dauer;
+    f('selbst').textContent = d.selbst;
+    f('mail').href = mailHref(d);
+  };
+
+  const select = (btn, focus) => {
+    buttons.forEach((b) => {
+      const on = b === btn;
+      b.setAttribute('aria-checked', String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    if (focus) btn.focus();
+    const d = DATA[btn.dataset.key];
+    if (reduce) { fill(d); return; }
+    out.classList.add('is-swapping');
+    setTimeout(() => { fill(d); out.classList.remove('is-swapping'); }, 180);
+  };
+
+  buttons.forEach((b, i) => {
+    b.tabIndex = b.getAttribute('aria-checked') === 'true' ? 0 : -1;
+    b.addEventListener('click', () => select(b, false));
+    b.addEventListener('keydown', (e) => {
+      const next = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      select(buttons[(i + next + buttons.length) % buttons.length], true);
+    });
+  });
+})();
+
+// Header gets a white ground once the page scrolls; on phones a call bar appears after the hero
+(() => {
+  const bar = document.querySelector('.bar');
+  const hero = document.querySelector('.hero');
+  const callbar = document.querySelector('.callbar');
+  if (!bar || !hero || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(([e]) => {
+    const past = !e.isIntersecting;
+    if (callbar) callbar.classList.toggle('is-on', past);
+  }, { threshold: 0 });
+  io.observe(hero.querySelector('.hero-act') || hero);
+  const onScroll = () => bar.classList.toggle('is-stuck', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+
+// Hero picture follows the mouse a little (desktop only, not with reduced motion)
+(() => {
+  const pic = document.querySelector('.hero-pic');
+  if (!pic || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let frame = 0;
+  pic.addEventListener('pointermove', (e) => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const r = pic.getBoundingClientRect();
+      pic.style.setProperty('--px', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+      pic.style.setProperty('--py', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+    });
+  });
+  pic.addEventListener('pointerleave', () => { pic.style.setProperty('--px', 0); pic.style.setProperty('--py', 0); });
+})();
