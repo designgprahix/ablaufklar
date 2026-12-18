@@ -180,7 +180,6 @@ p { text-wrap: pretty; }
 @media (hover: hover) and (pointer: fine) { .diag-pick button[aria-checked="false"]:hover { color: var(--accent); background: var(--water); } }
 .diag-out { background: var(--paper); border-radius: var(--r-pic); padding: clamp(1.5rem, 3vw, 2.75rem); }
 .diag-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: clamp(2.5rem, 1.8rem + 2.6vw, 4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--accent); }
-.diag-price-label { font-size: var(--step-lead); letter-spacing: -0.01em; font-weight: 700; color: var(--ink); }
 .diag-facts { margin-top: 1.75rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; }
 .diag-facts dt { font-weight: 700; }
 .diag-facts dd { margin-top: 0.3rem; color: var(--muted); }

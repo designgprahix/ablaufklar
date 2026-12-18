@@ -51,41 +51,41 @@ document.querySelectorAll('[data-pick]').forEach((a) => a.addEventListener('clic
   document.querySelector(`.diag-pick [data-key="${a.dataset.pick}"]`)?.click();
 }));
 
-// The picker: symptom → cause, work, fixed price, time, self-help
+// The picker: symptom → cause, work, time, self-help
 (() => {
   const DATA = {
     waschbecken: {
-      name: 'Waschbecken', preis: '89 €', dauer: 'etwa 30 Minuten',
+      name: 'Waschbecken', dauer: 'etwa 30 Minuten',
       ursache: 'Haare, Seifenreste und Zahnpasta sitzen im Siphon direkt unter dem Becken.',
       tun: 'Siphon abnehmen und reinigen, dahinter mit der Handspirale bis zur Fallleitung.',
       selbst: 'Siphon über einem Eimer abschrauben und ausspülen. Bitte keine Chemie: Sie greift Dichtungen an.'
     },
     dusche: {
-      name: 'Dusche oder Wanne', preis: '89 €', dauer: '30 bis 45 Minuten',
+      name: 'Dusche oder Wanne', dauer: '30 bis 45 Minuten',
       ursache: 'Haare und Kalkseife verfilzen im Ablauf und im ersten Bogen der Leitung.',
       tun: 'Ablauf öffnen, Haare ziehen, dann mit der Spirale bis zur Fallleitung durcharbeiten.',
       selbst: 'Sieb abnehmen und Haare mit einem Haken herausziehen. Kochendes Wasser hilft nicht.'
     },
     wc: {
-      name: 'Toilette', preis: '99 €', dauer: '30 bis 45 Minuten',
+      name: 'Toilette', dauer: '30 bis 45 Minuten',
       ursache: 'Zu viel Papier auf einmal, Feuchttücher oder Hygieneartikel im Abflussbogen.',
       tun: 'Erst Saugglocke, dann die WC-Spirale durch den Bogen bis in die Fallleitung.',
       selbst: 'Nicht mehrmals spülen, sonst läuft es über. Mit dem Pümpel kräftig und gleichmäßig pumpen.'
     },
     kueche: {
-      name: 'Küchenspüle', preis: '129 €', dauer: '45 bis 60 Minuten',
+      name: 'Küchenspüle', dauer: '45 bis 60 Minuten',
       ursache: 'Fett aus Pfannen erkaltet in der Leitung und bindet Essensreste und Kaffeesatz.',
       tun: 'Hochdruckspülung der Küchenleitung bis zum Fallrohr, damit das Fett wirklich weg ist.',
       selbst: 'Heißes Wasser löst Fett nur kurz. Bis wir da sind, nichts mehr in die Spüle gießen.'
     },
     keller: {
-      name: 'Keller und Bodenablauf', preis: '189 €', dauer: '60 bis 90 Minuten',
+      name: 'Keller und Bodenablauf', dauer: '60 bis 90 Minuten',
       ursache: 'Schlamm und Ablagerungen im Bodenablauf, oft ein Rückstau aus der Grundleitung.',
       tun: 'Hochdruckspülung von unten, danach eine kurze Kamerakontrolle der Leitung.',
       selbst: 'Im Haus kein Wasser mehr laufen lassen, bis wir da sind. Wertsachen vom Boden nehmen.'
     },
     grund: {
-      name: 'Grundleitung', preis: '249 €', dauer: '1,5 bis 3 Stunden',
+      name: 'Grundleitung', dauer: '1,5 bis 3 Stunden',
       ursache: 'Wurzeln, versetzte Muffen oder jahrelange Ablagerungen in der Leitung unter dem Haus.',
       tun: 'Fräse und Hochdruck, danach Kamerabefahrung mit Video und Protokoll für Sie.',
       selbst: 'Wasser sparen, Toiletten möglichst nicht spülen. Die Kanalabdeckung bitte freilegen.'
@@ -106,7 +106,7 @@ document.querySelectorAll('[data-pick]').forEach((a) => a.addEventListener('clic
   };
 
   const fill = (d) => {
-    f('preis').textContent = d.preis.replace(' ', ' ');
+    f('name').textContent = d.name;
     f('ursache').textContent = d.ursache;
     f('tun').textContent = d.tun;
     f('dauer').textContent = d.dauer;
