@@ -333,8 +333,9 @@ a.foot-main:hover { color: var(--accent); }
 .foot-h { font-size: 1rem; letter-spacing: 0; color: var(--paper); }
 .foot-col ul { display: flex; flex-direction: column; gap: 0.25rem; }
 .foot-col ul a { display: inline-flex; min-height: 2rem; align-items: center; text-decoration-color: transparent; }
-.foot .link:hover { color: var(--paper); }
+.foot .link:hover, .foot .link:focus-visible, .foot .link-plain:hover { color: var(--accent); }
 .foot-col .link-plain { color: var(--paper); }
+.foot .link, .foot .link-plain { text-decoration: none; }
 .foot-meta { display: flex; justify-content: space-between; gap: 1rem 3rem; padding-block: 1.75rem 2.5rem; box-shadow: 0 -1px 0 rgb(255 255 255 / 0.1); font-size: 0.8125rem; }
 @media (max-width: 60em) { .foot-info { grid-template-columns: 1fr; } }
 @media (max-width: 56em) { .foot-in { grid-template-columns: 1fr 1fr; } .foot-meta { flex-direction: column; } }
