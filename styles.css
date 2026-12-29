@@ -104,8 +104,8 @@ p { text-wrap: pretty; }
 .bar { position: sticky; top: 0; z-index: 30; padding-top: 0.75rem; height: var(--bar-h); pointer-events: none; }
 .bar-in { pointer-events: auto; display: flex; align-items: center; gap: 1.5rem; height: calc(var(--bar-h) - 0.75rem); padding: 0 0.5rem 0 1.5rem; border-radius: 999px; background: var(--paper); color: var(--ink); box-shadow: 0 14px 34px -12px rgb(0 0 0 / 0.45); transition: box-shadow var(--t-hover) ease; }
 .wordmark { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1.5rem; letter-spacing: -0.035em; text-decoration: none; color: var(--ink); }
-.wordmark-drop { width: 0.95em; height: 0.95em; background: var(--accent); border-radius: 50% 0 50% 50%; transform: rotate(-45deg); transition: transform 600ms var(--ease-out); }
-.wordmark:hover .wordmark-drop { transform: rotate(315deg); }
+.wordmark-drop { flex: none; width: 1.15em; height: 1.3em; color: var(--accent); transition: transform 600ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .wordmark:hover .wordmark-drop { transform: rotate(360deg); } }
 .bar-links { position: relative; display: flex; gap: 0.25rem; margin-inline: auto; font-weight: 700; font-size: 1rem; }
 .bar-glide { position: absolute; left: 0; top: 0; height: 100%; width: var(--gw, 0px); border-radius: 999px; background: var(--accent); opacity: 0; transform: translateX(var(--gx, 0px)); transition: transform 420ms var(--ease-out), width 420ms var(--ease-out), opacity 200ms ease; }
 .bar-links.is-lit .bar-glide { opacity: 1; }
