@@ -322,15 +322,21 @@ main > section { scroll-margin-top: calc(-1 * var(--bar-h)); }
 
 /* footer: four columns on anthracite */
 .foot { background: var(--ink); color: var(--on-ink-soft); font-size: var(--step-small); }
-.foot-in { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 2.5rem var(--gutter); padding-block: clamp(3.5rem, 6vw, 5rem) 3rem; }
+.foot-info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding-top: clamp(3.5rem, 6vw, 5rem); }
+.foot-tile { display: flex; align-items: center; gap: 1.1rem; padding: 1.4rem; border-radius: var(--r-card); background: rgb(255 255 255 / 0.06); }
+.foot-ico { flex: none; width: 3.25rem; height: 3.25rem; padding: 0.85rem; border-radius: 14px; background: var(--accent); color: var(--ink); }
+.foot-main { display: block; margin-top: 0.15rem; font-size: 1.1875rem; font-weight: 800; letter-spacing: -0.01em; color: var(--paper); text-decoration: none; white-space: nowrap; }
+a.foot-main:hover { color: var(--accent); }
+.foot-in { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 2.5rem var(--gutter); padding-block: 3.5rem 3rem; }
 .foot-col { display: flex; flex-direction: column; gap: 1rem; }
-.foot-brand { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.035em; color: var(--paper); }
+.foot-brand { display: flex; align-items: center; gap: 0.6rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.035em; color: var(--paper); }
 .foot-h { font-size: 1rem; letter-spacing: 0; color: var(--paper); }
 .foot-col ul { display: flex; flex-direction: column; gap: 0.25rem; }
 .foot-col ul a { display: inline-flex; min-height: 2rem; align-items: center; text-decoration-color: transparent; }
 .foot .link:hover { color: var(--paper); }
 .foot-col .link-plain { color: var(--paper); }
 .foot-meta { display: flex; justify-content: space-between; gap: 1rem 3rem; padding-block: 1.75rem 2.5rem; box-shadow: 0 -1px 0 rgb(255 255 255 / 0.1); font-size: 0.8125rem; }
+@media (max-width: 60em) { .foot-info { grid-template-columns: 1fr; } }
 @media (max-width: 56em) { .foot-in { grid-template-columns: 1fr 1fr; } .foot-meta { flex-direction: column; } }
 @media (max-width: 30em) { .foot-in { grid-template-columns: 1fr; } }
 @media (max-width: 48em) { .foot-meta { padding-bottom: 6rem; } }
