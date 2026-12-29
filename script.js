@@ -155,18 +155,23 @@ document.querySelectorAll('[data-pick]').forEach((a) => a.addEventListener('clic
   onScroll();
 })();
 
-// Hero picture follows the mouse a little (desktop only, not with reduced motion)
+// Hero picture tilts in 3D towards the mouse (desktop only, not with reduced motion)
 (() => {
-  const pic = document.querySelector('.hero-pic');
-  if (!pic || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let frame = 0;
-  pic.addEventListener('pointermove', (e) => {
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      const r = pic.getBoundingClientRect();
-      pic.style.setProperty('--px', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
-      pic.style.setProperty('--py', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
-    });
+  const hero = document.querySelector('.hero');
+  const tilt = document.querySelector('.pic-tilt');
+  if (!hero || !tilt || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let x = 0, y = 0, tx = 0, ty = 0, frame = 0;
+  const step = () => {
+    x += (tx - x) * 0.09;
+    y += (ty - y) * 0.09;
+    tilt.style.setProperty('--ry', `${(x * 10).toFixed(2)}deg`);
+    tilt.style.setProperty('--rx', `${(y * -7).toFixed(2)}deg`);
+    frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.002 ? requestAnimationFrame(step) : 0;
+  };
+  const aim = (nx, ny) => { tx = nx; ty = ny; if (!frame) frame = requestAnimationFrame(step); };
+  hero.addEventListener('pointermove', (e) => {
+    const r = hero.getBoundingClientRect();
+    aim((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1);
   });
-  pic.addEventListener('pointerleave', () => { pic.style.setProperty('--px', 0); pic.style.setProperty('--py', 0); });
+  hero.addEventListener('pointerleave', () => aim(0, 0));
 })();

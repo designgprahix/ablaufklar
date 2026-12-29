@@ -132,9 +132,17 @@ p { text-wrap: pretty; }
 .checks { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; font-weight: 600; font-size: var(--step-small); }
 .checks li { display: inline-flex; align-items: center; gap: 0.45rem; }
 .checks .ico { color: var(--accent); }
-.hero-pic { --dx: 46%; --dy: 88%; position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-pic); overflow: hidden; isolation: isolate; }
-.hero-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -10px), 0) scale(1.06); transition: transform 600ms var(--ease-out); }
-.ripple { position: absolute; left: var(--dx); top: var(--dy); width: 9rem; aspect-ratio: 2.4 / 1; translate: -50% -50%; border-radius: 50%; box-shadow: 0 0 0 2px var(--accent), 0 0 18px 2px rgb(25 195 214 / 0.6); opacity: 0; pointer-events: none; }
+/* 3D picture: room at the back, technician in front, hinged at the drain like a pop-up book.
+   --dx/--dy is the drain in the photo; --rx/--ry come from the pointer (script.js); --lean opens the hinge. */
+@property --lean { syntax: "<angle>"; inherits: true; initial-value: 15deg; }
+.hero-pic { --dx: 46%; --dy: 88%; --lean: 15deg; position: relative; aspect-ratio: 4 / 3; perspective: 1100px; }
+.pic-tilt { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); rotate: y -9deg; }
+.pic-plate, .pic-frame { position: absolute; inset: 13% 4% 0 0; border-radius: var(--r-pic); }
+.pic-plate { background: var(--accent); transform: translate3d(5%, 6%, -70px); }
+.pic-frame { overflow: hidden; }
+.pic-frame img { position: absolute; left: 0; bottom: 0; width: calc(100% / 0.96); max-width: none; }
+.pic-front { position: absolute; inset: 0; width: 100%; height: 100%; background: none; transform-origin: var(--dx) var(--dy); transform: rotateX(calc(var(--lean) * -1)); filter: drop-shadow(0 14px 16px rgb(0 0 0 / 0.32)); pointer-events: none; }
+.ripple { position: absolute; left: 47.8%; top: 86.3%; width: 9rem; aspect-ratio: 2.4 / 1; translate: -50% -50%; border-radius: 50%; box-shadow: 0 0 0 2px var(--accent), 0 0 18px 2px rgb(25 195 214 / 0.6); opacity: 0; pointer-events: none; }
 @media (max-width: 56em) {
   .hero-in { grid-template-columns: 1fr; padding-bottom: 5rem; }
 }
@@ -310,15 +318,16 @@ p { text-wrap: pretty; }
   .js .shutter[data-reveal] img { transform: scale(1.12); transition: transform 1500ms var(--ease-soft); }
   .js .shutter[data-reveal].is-in { clip-path: inset(0 round var(--r-pic)); }
   .js .shutter[data-reveal].is-in img { transform: none; }
-  .js .drain-load { animation: drain-open 1400ms var(--ease-in-out) 300ms both; }
-  .js .drain-load img { animation: settle 1800ms var(--ease-soft) 300ms both; }
+  .js .drain-load { animation: drain-open 1400ms var(--ease-in-out) 300ms both, lean 1500ms var(--ease-out) 1300ms both; }
+  .pic-tilt { animation: sway 11s ease-in-out 1.3s infinite alternate; }
   .ripple { animation: ripple 3.6s var(--ease-out) 1.6s infinite; }
   .ripple-2 { animation-delay: 3.4s; }
   @supports (animation-timeline: view()) {
     .why-pic, .faq-pic { animation: drift-s linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
   }
 }
-@keyframes settle { from { scale: 1.18; } to { scale: 1; } }
+@keyframes lean { from { --lean: 0deg; } to { --lean: 15deg; } }
+@keyframes sway { from { rotate: y -9deg; } to { rotate: y 5deg; } }
 @keyframes drain-open { from { clip-path: circle(0% at var(--dx) var(--dy)); } to { clip-path: circle(150% at var(--dx) var(--dy)); } }
 @keyframes ripple { 0% { opacity: 0; scale: 0.4; } 15% { opacity: 0.9; } 100% { opacity: 0; scale: 2.6; } }
 @keyframes rise { to { opacity: 1; transform: none; } }
