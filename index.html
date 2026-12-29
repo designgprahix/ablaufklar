@@ -27,25 +27,50 @@
 
 <a class="skip button" href="#inhalt">Zum Inhalt</a>
 
-<div class="topline">
-  <div class="container topline-in">
-    <span>24-Stunden-Notdienst <span data-ort="in {stadt}">in ganz Nordrhein-Westfalen</span></span>
-    <span class="topline-more">Festpreis vor Arbeitsbeginn · Anfahrt inklusive</span>
-  </div>
-</div>
-
 <header class="bar">
-  <div class="container bar-in">
+  <div class="container"><div class="bar-in">
     <a class="wordmark" href="#top" aria-label="Ablaufklar, zum Seitenanfang"><span class="wordmark-drop" aria-hidden="true"></span>Ablaufklar</a>
     <nav class="bar-links" aria-label="Hauptnavigation">
-      <a class="link" href="#leistungen">Leistungen</a>
-      <a class="link" href="#preis">Festpreis</a>
-      <a class="link" href="#gebiet">Einsatzgebiete</a>
-      <a class="link" href="#fragen">Fragen</a>
+      <span class="bar-glide" aria-hidden="true"></span>
+      <div class="bar-item has-drop">
+        <a class="bar-link" href="#leistungen">Leistungen<svg class="bar-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="bar-drop"><ul>
+          <li><a class="drop-link" href="#diagnose" data-pick="waschbecken"><svg aria-hidden="true"><use href="#i-sink"/></svg>Waschbecken</a></li>
+          <li><a class="drop-link" href="#diagnose" data-pick="dusche"><svg aria-hidden="true"><use href="#i-shower"/></svg>Dusche und Wanne</a></li>
+          <li><a class="drop-link" href="#diagnose" data-pick="wc"><svg aria-hidden="true"><use href="#i-wc"/></svg>Toilette</a></li>
+          <li><a class="drop-link" href="#diagnose" data-pick="kueche"><svg aria-hidden="true"><use href="#i-pan"/></svg>Küchenleitung</a></li>
+          <li><a class="drop-link" href="#diagnose" data-pick="grund"><svg aria-hidden="true"><use href="#i-pipe"/></svg>Keller und Grundleitung</a></li>
+          <li><a class="drop-link" href="#kamera"><svg aria-hidden="true"><use href="#i-cam"/></svg>Kamera-Inspektion</a></li>
+        </ul></div>
+      </div>
+      <a class="bar-link" href="#preis">Festpreis</a>
+      <a class="bar-link" href="#gebiet">Einsatzgebiete</a>
+      <a class="bar-link" href="#fragen">Fragen</a>
     </nav>
-    <a class="button bar-call" href="tel:+491634675573"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span class="only-wide">0163&nbsp;467&nbsp;55&nbsp;73</span><span class="only-narrow">Anrufen</span></a>
-  </div>
+    <a class="button bar-call" href="tel:+491634675573" aria-label="24 Stunden Notdienst anrufen: 0163 467 55 73"><span class="bar-phone"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="bar-num"><small>24 h Notdienst</small>0163&nbsp;467&nbsp;55&nbsp;73</span></a>
+    <button type="button" class="bar-toggle" aria-expanded="false" aria-controls="menue" aria-label="Menü öffnen"><span></span><span></span></button>
+  </div></div>
 </header>
+
+<nav class="sheet" id="menue" aria-label="Menü" inert>
+  <div class="container sheet-in">
+    <ul class="sheet-main">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#preis">Festpreis</a></li>
+      <li><a href="#gebiet">Einsatzgebiete</a></li>
+      <li><a href="#fragen">Fragen</a></li>
+    </ul>
+    <ul class="sheet-svc">
+          <li><a class="sheet-link" href="#diagnose" data-pick="waschbecken"><svg aria-hidden="true"><use href="#i-sink"/></svg>Waschbecken</a></li>
+          <li><a class="sheet-link" href="#diagnose" data-pick="dusche"><svg aria-hidden="true"><use href="#i-shower"/></svg>Dusche und Wanne</a></li>
+          <li><a class="sheet-link" href="#diagnose" data-pick="wc"><svg aria-hidden="true"><use href="#i-wc"/></svg>Toilette</a></li>
+          <li><a class="sheet-link" href="#diagnose" data-pick="kueche"><svg aria-hidden="true"><use href="#i-pan"/></svg>Küchenleitung</a></li>
+          <li><a class="sheet-link" href="#diagnose" data-pick="grund"><svg aria-hidden="true"><use href="#i-pipe"/></svg>Keller und Grundleitung</a></li>
+          <li><a class="sheet-link" href="#kamera"><svg aria-hidden="true"><use href="#i-cam"/></svg>Kamera-Inspektion</a></li>
+    </ul>
+    <a class="button button-big" href="tel:+491634675573"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>0163&nbsp;467&nbsp;55&nbsp;73</a>
+  </div>
+</nav>
 
 <main id="inhalt">
 
@@ -141,6 +166,38 @@
     </div>
   </section>
 
+  <!-- SOFORTHILFE -->
+  <section class="help section" id="soforthilfe" aria-labelledby="help-h">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="help-h" data-reveal>Was tun, bis wir da sind?</h2>
+        <p class="sec-lead" data-reveal style="--d:1">Das Wasser steigt oder kommt zurück? Mit diesen Handgriffen halten Sie den Schaden klein.</p>
+      </div>
+      <div class="help-grid">
+        <figure class="help-pic shutter" data-reveal><img src="assets/wasserschaden.jpg" width="1100" height="1224" alt="Warnschild Wasserschaden vor einer feuchten Wand mit abgeplatzter Farbe" loading="lazy"></figure>
+        <div class="help-card" data-reveal>
+          <h3>Das hilft sofort</h3>
+          <ul class="help-list">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Kein Wasser mehr laufen lassen.</strong> Auch Waschmaschine und Spülmaschine anhalten und nicht mehr spülen.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Im Haus Bescheid sagen.</strong> Was oben abläuft, kann unten bei Ihnen wieder herauskommen.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Wasser auffangen.</strong> Eimer unter den Siphon, Handtücher vor die Tür, Teppiche hochlegen.</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Abstand zu Strom halten.</strong> Steht Wasser nahe an Steckdosen oder Geräten, betreten Sie den Raum nicht.</span></li>
+          </ul>
+        </div>
+        <div class="help-card is-no" data-reveal style="--d:1">
+          <h3>Das bitte lassen</h3>
+          <ul class="help-list">
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M7 7l10 10M17 7L7 17"/></svg><span><strong>Chemische Rohrreiniger.</strong> Sie können Dichtungen angreifen und uns beim Öffnen verätzen.</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M7 7l10 10M17 7L7 17"/></svg><span><strong>Kochendes Wasser ins WC.</strong> Die Keramik kann reißen.</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M7 7l10 10M17 7L7 17"/></svg><span><strong>Draht oder Kleiderbügel.</strong> Damit schieben Sie den Pfropfen oft nur tiefer.</span></li>
+          </ul>
+          <a class="button help-call" href="tel:+491634675573"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Unsicher? Rufen Sie an</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
   <!-- STEPS + WHY -->
   <section class="steps section" aria-labelledby="ablauf-h">
     <div class="container steps-in">
@@ -166,6 +223,22 @@
     </div>
   </section>
 
+  <!-- METHODEN -->
+  <section class="ways section" id="methoden" aria-labelledby="ways-h">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="ways-h" data-reveal>Das Werkzeug für Ihr Rohr</h2>
+        <p class="sec-lead" data-reveal style="--d:1">Wir fangen mit dem einfachsten Mittel an, das Ihr Problem löst. Größeres Gerät kommt nur, wenn es nötig ist.</p>
+      </div>
+      <ul class="way-list">
+        <li class="way" data-reveal><h3>Spirale</h3><p>Eine biegsame Welle dreht sich durch das Rohr, löst den Pfropfen und zieht ihn heraus.</p><p class="way-for"><span>Hilft bei</span> Haare, Papier und Seifenreste in Bad und WC</p></li>
+        <li class="way" data-reveal><h3>Hochdruck</h3><p>Eine Düse spült mit starkem Wasserdruck und reinigt dabei die Rohrwand.</p><p class="way-for"><span>Hilft bei</span> Fett in der Küche und Schlamm in langen Leitungen</p></li>
+        <li class="way" data-reveal><h3>Fräse</h3><p>Ein rotierender Kopf trägt ab, was fest am Rohr sitzt.</p><p class="way-for"><span>Hilft bei</span> Wurzeln und harte Ablagerungen in der Grundleitung</p></li>
+        <li class="way" data-reveal><h3>Kamera</h3><p>Wir sehen von innen, wo es hakt und ob das Rohr beschädigt ist.</p><p class="way-for"><span>Hilft bei</span> Verstopfungen, die immer wiederkommen</p></li>
+      </ul>
+    </div>
+  </section>
+
   <!-- CAMERA -->
   <section class="show section" id="kamera" aria-labelledby="show-h">
     <div class="container show-in">
@@ -177,9 +250,9 @@
         <p data-reveal style="--d:2">Bei jeder Grundleitung fahren wir mit der Kamera durch das Rohr. Sie sehen auf dem Bildschirm, was wir sehen: Wurzeln, Risse, versetzte Muffen oder Fett.</p>
         <p class="soft-p" data-reveal style="--d:3">Das Video bekommen Sie mit Protokoll per Link. Damit können Sie bei Vermieter oder Versicherung zeigen, was in der Leitung los war.</p>
       </div>
-      <figure class="show-obj shutter" data-reveal>
+      <div class="show-duo"><figure class="show-obj shutter" data-reveal>
         <img src="assets/kamera-wagen.webp" width="1024" height="681" alt="Fahrbare Kanalkamera mit Scheinwerfer, an Schlauch und Kabel" loading="lazy">
-      </figure>
+      </figure><figure class="show-screen" data-reveal style="--d:3"><img src="assets/kamera-bildschirm.webp" width="600" height="400" alt="Bildschirm der Kanalkamera zeigt das Rohr von innen" loading="lazy"></figure></div>
     </div>
   </section>
 
@@ -199,6 +272,25 @@
           <a class="link-plain" href="#diagnose">Ihr Problem auswählen</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- HAUSVERWALTUNG UND GEWERBE -->
+  <section class="biz section" id="gewerbe" aria-labelledby="biz-h">
+    <div class="container">
+      <div class="biz-in">
+        <div>
+          <h2 id="biz-h">Für Vermieter und Betriebe</h2>
+          <p class="biz-lead">Mehrere Häuser, ein Restaurant oder ein Betrieb, der nicht stillstehen darf: Wir kümmern uns um Ihre Abflüsse, einmalig oder regelmäßig.</p>
+          <a class="button button-big" href="mailto:info@ablaufklar.de?subject=Anfrage%20Hausverwaltung%20oder%20Gewerbe&amp;body=Hallo%20Ablaufklar%2C%0A%0AFirma%3A%20%0AObjekte%20und%20Orte%3A%20%0ATelefon%3A%20%0A">Anfrage schreiben</a>
+        </div>
+        <figure class="biz-pic shutter" data-reveal><img src="assets/kamera-einsatz.jpg" width="1200" height="800" alt="Kamerawagen hängt über einem offenen Kanalschacht, dahinter das Einsatzfahrzeug" loading="lazy"></figure>
+      </div>
+      <ul class="biz-list" data-reveal>
+        <li><h3>Ein fester Ansprechpartner</h3><p>Sie erklären Ihre Objekte einmal und nicht bei jedem Anruf neu.</p></li>
+        <li><h3>Termin direkt mit den Mietern</h3><p>Wir stimmen uns vor Ort ab. Sie bekommen danach eine kurze Rückmeldung.</p></li>
+        <li><h3>Unterlagen je Objekt</h3><p>Rechnung mit Adresse und Wohnung, auf Wunsch mit Video aus dem Rohr.</p></li>
+      </ul>
     </div>
   </section>
 
@@ -278,7 +370,7 @@
   <div class="container foot-in">
     <div class="foot-col">
       <p class="foot-brand">Ablaufklar</p>
-      <p>Musterstraße 1<br>00000 Musterstadt</p>
+      <p>Aktienstraße 14<br>45359 Essen</p>
       <p><a class="link-plain" href="tel:+491634675573">0163 467 55 73</a><br><a class="link-plain" href="mailto:info@ablaufklar.de">info@ablaufklar.de</a></p>
       <p>Notdienst rund um die Uhr.<br>Büro Mo bis Fr, 7 bis 18 Uhr.</p>
     </div>

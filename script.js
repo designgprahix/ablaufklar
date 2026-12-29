@@ -175,3 +175,84 @@ document.querySelectorAll('[data-pick]').forEach((a) => a.addEventListener('clic
   });
   hero.addEventListener('pointerleave', () => aim(0, 0));
 })();
+
+// Buttons: the drop spreads from (and drains back to) the point the pointer touched
+document.querySelectorAll('.button').forEach((b) => {
+  const at = (e) => {
+    const r = b.getBoundingClientRect();
+    b.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    b.style.setProperty('--my', `${e.clientY - r.top}px`);
+  };
+  b.addEventListener('pointerenter', at);
+  b.addEventListener('pointerleave', at);
+  // Touch has no hover: play it once per tap
+  b.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') return;
+    at(e);
+    b.classList.add('is-wet');
+    setTimeout(() => b.classList.remove('is-wet'), 700);
+  });
+});
+
+// Menu bar: the aqua marker glides to the hovered link, otherwise to the section in view
+(() => {
+  const nav = document.querySelector('.bar-links');
+  if (!nav) return;
+  const links = [...nav.querySelectorAll('.bar-link')];
+  let current = null;
+  const light = (a) => {
+    nav.classList.toggle('is-lit', !!a);
+    if (!a) return;
+    const n = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
+    nav.style.setProperty('--gx', `${r.left - n.left}px`);
+    nav.style.setProperty('--gw', `${r.width}px`);
+  };
+  links.forEach((a) => {
+    const item = a.closest('.bar-item') || a;
+    item.addEventListener('pointerenter', () => light(a));
+    item.addEventListener('focusin', () => light(a));
+  });
+  nav.addEventListener('pointerleave', () => light(current));
+  nav.addEventListener('focusout', (e) => { if (!nav.contains(e.relatedTarget)) light(current); });
+
+  const spots = links.map((a) => [a, document.querySelector(a.hash)]).filter(([, s]) => s);
+  const seen = new Set();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => seen[e.isIntersecting ? 'add' : 'delete'](e.target));
+    const hit = spots.find(([, s]) => seen.has(s));
+    current = hit ? hit[0] : null;
+    links.forEach((a) => (a === current ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+    if (!nav.matches(':hover')) light(current);
+  }, { rootMargin: '-35% 0px -60% 0px' });
+  spots.forEach(([, s]) => io.observe(s));
+
+  // Drop-down: closes after a choice and with Escape
+  const drop = nav.querySelector('.has-drop');
+  const shut = () => { drop.classList.add('is-shut'); };
+  drop.addEventListener('click', (e) => { if (e.target.closest('a')) { shut(); document.activeElement.blur(); } });
+  drop.addEventListener('keydown', (e) => { if (e.key === 'Escape') { shut(); drop.querySelector('.bar-link').focus(); } });
+  drop.addEventListener('pointerleave', () => drop.classList.remove('is-shut'));
+  drop.addEventListener('focusout', (e) => { if (!drop.contains(e.relatedTarget) && !drop.matches(':hover')) drop.classList.remove('is-shut'); });
+})();
+
+// Full-screen menu on phone and tablet
+(() => {
+  const btn = document.querySelector('.bar-toggle');
+  const sheet = document.querySelector('.sheet');
+  if (!btn || !sheet) return;
+  const rest = [...document.querySelectorAll('main, footer, .callbar')];
+  const set = (open) => {
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    sheet.classList.toggle('is-open', open);
+    sheet.inert = !open;
+    rest.forEach((el) => { el.inert = open; });
+    document.documentElement.style.overflowY = open ? 'hidden' : '';
+    const callbar = document.querySelector('.callbar');
+    if (callbar) callbar.style.visibility = open ? 'hidden' : '';
+  };
+  btn.addEventListener('click', () => set(!sheet.classList.contains('is-open')));
+  sheet.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && sheet.classList.contains('is-open')) { set(false); btn.focus(); } });
+  matchMedia('(min-width: 64.01em)').addEventListener('change', (e) => { if (e.matches) set(false); });
+})();
